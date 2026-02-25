@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog - Liberty Arms</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: #2c3e50; color: white; padding: 1rem 0; }
+        nav ul { list-style: none; display: flex; justify-content: center; }
+        nav li { margin: 0 20px; }
+        nav a { color: white; text-decoration: none; }
+        .catalog-header { background: #34495e; color: white; text-align: center; padding: 40px 0; }
+        .filters { background: #ecf0f1; padding: 20px 0; }
+        .filter-buttons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .filter-btn { background: #3498db; color: white; padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer; }
+        .filter-btn.active { background: #2980b9; }
+        .catalog { padding: 40px 0; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .product-item { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .product-item img { width: 100%; height: 250px; object-fit: cover; }
+        .product-info { padding: 20px; }
+        .product-title { font-size: 1.2em; font-weight: bold; margin-bottom: 10px; }
+        .product-price { color: #e74c3c; font-size: 1.3em; font-weight: bold; margin-bottom: 10px; }
+        .product-specs { font-size: 0.9em; color: #666; margin-bottom: 15px; }
+        .product-specs li { margin-bottom: 5px; }
+        .btn { background: #3498db; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; }
+        .btn:hover { background: #2980b9; }
+        .legal-notice { background: #e74c3c; color: white; padding: 20px; text-align: center; margin-top: 40px; }
+        footer { background: #2c3e50; color: white; text-align: center; padding: 20px 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="firearms_shop.html" style="color: white; text-decoration: none;">Liberty Arms</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="firearms_shop.html">Home</a></li>
+                    <li><a href="catalog.html">Catalog</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="catalog-header">
+        <div class="container">
+            <h2>Firearms Catalog</h2>
+            <p>Licensed FFL Dealer - All sales require background check</p>
+        </div>
+    </section>
+
+    <section class="filters">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+                <button class="filter-btn" onclick="filterProducts('rifles')">Rifles</button>
+                <button class="filter-btn" onclick="filterProducts('handguns')">Handguns</button>
+                <button class="filter-btn" onclick="filterProducts('shotguns')">Shotguns</button>
+                <button class="filter-btn" onclick="filterProducts('ammo')">Ammunition</button>
+                <button class="filter-btn" onclick="filterProducts('gear')">Gear</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog">
+        <div class="container">
+            <div class="product-grid" id="productGrid">
+                
+                <!-- Rifles -->
+                <div class="product-item" data-category="rifles">
+                    <img src="images/rifle_new.svg" alt="AR-15 Style Rifle">
+                    <div class="product-info">
+                        <div class="product-title">AR-15 Style Semi-Auto Rifle</div>
+                        <div class="product-price">$899.99</div>
+                        <ul class="product-specs">
+                            <li>Caliber: 5.56/.223</li>
+                            <li>Barrel: 16" Chrome Moly</li>
+                            <li>Capacity: 30 rounds</li>
+                            <li>Weight: 6.5 lbs</li>
+                        </ul>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-item" data-category="rifles">
+                    <img src="images/rifle_new.svg" alt="Hunting Rifle">
+                    <div class="product-info">
+                        <div class="product-title">Bolt Action Hunting Rifle</div>
+                        <div class="product-price">$649.99</div>
+                        <ul class="product-specs">
+                            <li>Caliber: .308 Winchester</li>
+                            <li>Barrel: 22" Stainless</li>
+                            <li>Capacity: 4+1 rounds</li>
+                            <li>Weight: 7.2 lbs</li>
+                        </ul>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Handguns -->
+                <div class="product-item" data-category="handguns">
+                    <img src="images/handgun_new.svg" alt="9mm Pistol">
+                    <div class="product-info">
+                        <div class="product-title">9mm Semi-Auto Pistol</div>
+                        <div class="product-price">$549.99</div>
+                        <ul class="product-specs">
+                            <li>Caliber: 9mm Luger</li>
+                            <li>Barrel: 4.25"</li>
+                            <li>Capacity: 15+1 rounds</li>
+                            <li>Weight: 1.8 lbs</li>
+                        </ul>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-item" data-category="handguns">
+                    <img src="images/handgun_new.svg" alt="Concealed Carry Pistol">
+                    <div class="product-info">
+                        <div class="product-title">Compact Carry Pistol</div>
+                        <div class="product-price">$479.99</div>
+                        <ul class="product-specs">
+                            <li>Caliber: 9mm Luger</li>
+                            <li>Barrel: 3.1"</li>
+                            <li>Capacity: 12+1 rounds</li>
+                            <li>Weight: 1.4 lbs</li>
+                        </ul>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Shotguns -->
+                <div class="product-item" data-category="shotguns">
+                    <img src="images/shotgun_new.svg" alt="Tactical Shotgun">
+                    <div class="product-info">
+                        <div class="product-title">12GA Tactical Shotgun</div>
+                        <div class="product-price">$399.99</div>
+                        <ul class="product-specs">
+                            <li>Gauge: 12 Gauge</li>
+                            <li>Barrel: 18.5"</li>
+                            <li>Capacity: 5+1 rounds</li>
+                            <li>Weight: 6.8 lbs</li>
+                        </ul>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-item" data-category="shotguns">
+                    <img src="images/shotgun_new.svg" alt="Hunting Shotgun">
+                    <div class="product-info">
+                        <div class="product-title">Semi-Auto Hunting Shotgun</div>
+                        <div class="product-price">$749.99</div>
+                        <ul class="product-specs">
+                            <li>Gauge: 12 Gauge</li>
+                            <li>Barrel: 28"</li>
+                            <li>Capacity: 4+1 rounds</li>
+                            <li>Weight: 7.5 lbs</li>
+                        </ul>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Ammunition -->
+                <div class="product-item" data-category="ammo">
+                    <img src="images/ammo_new.svg" alt="9mm Ammunition">
+                    <div class="product-info">
+                        <div class="product-title">9mm FMJ Ammunition</div>
+                        <div class="product-price">$24.99</div>
+                        <ul class="product-specs">
+                            <li>Caliber: 9mm Luger</li>
+                            <li>Grain: 115gr FMJ</li>
+                            <li>Quantity: 50 rounds</li>
+                            <li>Velocity: 1180 fps</li>
+                        </ul>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-item" data-category="ammo">
+                    <img src="images/ammo_new.svg" alt="5.56 Ammunition">
+                    <div class="product-info">
+                        <div class="product-title">5.56/.223 Ammunition</div>
+                        <div class="product-price">$29.99</div>
+                        <ul class="product-specs">
+                            <li>Caliber: 5.56x45mm</li>
+                            <li>Grain: 55gr FMJ</li>
+                            <li>Quantity: 20 rounds</li>
+                            <li>Velocity: 3240 fps</li>
+                        </ul>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Gear -->
+                <div class="product-item" data-category="gear">
+                    <img src="images/gear.jpg" alt="Tactical Vest">
+                    <div class="product-info">
+                        <div class="product-title">Level IIIA Body Armor</div>
+                        <div class="product-price">$299.99</div>
+                        <ul class="product-specs">
+                            <li>Protection: Level IIIA</li>
+                            <li>Material: Kevlar</li>
+                            <li>Coverage: Front/Back</li>
+                            <li>Weight: 2.8 lbs</li>
+                        </ul>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-item" data-category="gear">
+                    <img src="images/military.jpg" alt="Military Surplus">
+                    <div class="product-info">
+                        <div class="product-title">Military Surplus Pack</div>
+                        <div class="product-price">$89.99</div>
+                        <ul class="product-specs">
+                            <li>Type: ALICE Pack</li>
+                            <li>Capacity: 35L</li>
+                            <li>Material: Nylon</li>
+                            <li>Condition: Good</li>
+                        </ul>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="legal-notice">
+        <div class="container">
+            <h3>LEGAL REQUIREMENTS</h3>
+            <p>All firearm purchases require federal background check (ATF Form 4473). Must be 18+ for rifles/shotguns, 21+ for handguns. Valid government-issued photo ID required. Prohibited persons cannot purchase firearms. All sales comply with federal, state, and local laws.</p>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <p>Liberty Arms | 123 Main Street, Anytown, USA 12345</p>
+            <p>Phone: (555) 123-4567 | Email: info@libertyarms.com</p>
+            <p>FFL #: 1-XX-XXX-XX-XX-XXXXX</p>
+        </div>
+    </footer>
+
+    <script>
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter products
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

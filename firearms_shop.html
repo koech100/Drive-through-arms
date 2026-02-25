@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liberty Arms - Licensed Firearms Dealer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: #2c3e50; color: white; padding: 1rem 0; }
+        nav ul { list-style: none; display: flex; justify-content: center; }
+        nav li { margin: 0 20px; }
+        nav a { color: white; text-decoration: none; }
+        .hero { background: #34495e; color: white; text-align: center; padding: 60px 0; }
+        .products { padding: 60px 0; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .product-card { border: 1px solid #ddd; padding: 20px; text-align: center; }
+        .product-card img { width: 100%; max-width: 300px; height: 200px; object-fit: cover; margin-bottom: 15px; }
+        .legal { background: #e74c3c; color: white; padding: 40px 0; text-align: center; }
+        footer { background: #2c3e50; color: white; text-align: center; padding: 20px 0; }
+        .btn { background: #3498db; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Liberty Arms</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="catalog.html">Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Licensed Federal Firearms Dealer</h2>
+            <p>FFL #: 1-XX-XXX-XX-XX-XXXXX</p>
+            <p>Serving responsible gun owners since 1995</p>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <h2>Our Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="images/rifle.svg" alt="Rifles and AR Platforms">
+                    <h3>Rifles & AR Platforms</h3>
+                    <p>Semi-automatic rifles, hunting rifles, and AR-15 style firearms</p>
+                    <a href="catalog.html" class="btn">View Catalog</a>
+                </div>
+                <div class="product-card">
+                    <img src="images/handgun.svg" alt="Handguns">
+                    <h3>Handguns</h3>
+                    <p>Pistols, revolvers, and concealed carry options</p>
+                    <a href="catalog.html" class="btn">View Catalog</a>
+                </div>
+                <div class="product-card">
+                    <img src="images/shotgun.svg" alt="Shotguns">
+                    <h3>Shotguns</h3>
+                    <p>Hunting, sport, and home defense shotguns</p>
+                    <a href="catalog.html" class="btn">View Catalog</a>
+                </div>
+                <div class="product-card">
+                    <img src="images/ammo.svg" alt="Ammunition">
+                    <h3>Ammunition</h3>
+                    <p>Quality ammunition for all calibers</p>
+                    <a href="catalog.html" class="btn">View Catalog</a>
+                </div>
+                <div class="product-card">
+                    <img src="images/gear.svg" alt="Protective Gear">
+                    <h3>Protective Gear</h3>
+                    <p>Body armor, helmets, and tactical equipment</p>
+                    <a href="catalog.html" class="btn">View Catalog</a>
+                </div>
+                <div class="product-card">
+                    <img src="images/military.svg" alt="Military Surplus">
+                    <h3>Military Surplus</h3>
+                    <p>Authentic military gear and collectibles</p>
+                    <a href="catalog.html" class="btn">View Catalog</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="services">
+        <div class="container">
+            <h2>Services</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>Gunsmithing</h3>
+                    <p>Professional repair and modification services</p>
+                    <a href="services.html" class="btn">Learn More</a>
+                </div>
+                <div class="product-card">
+                    <h3>FFL Transfers</h3>
+                    <p>Licensed firearm transfers and background checks</p>
+                    <a href="services.html" class="btn">Learn More</a>
+                </div>
+                <div class="product-card">
+                    <h3>Training Classes</h3>
+                    <p>Safety courses and concealed carry permits</p>
+                    <a href="services.html" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="legal">
+        <div class="container">
+            <h2>IMPORTANT LEGAL NOTICE</h2>
+            <p>All firearm sales require federal background check (Form 4473). Must be 18+ for rifles/shotguns, 21+ for handguns. Valid government ID required. Prohibited persons cannot purchase firearms. All sales comply with federal, state, and local laws. We reserve the right to refuse any sale.</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <p>Liberty Arms | 123 Main Street, Anytown, USA 12345</p>
+            <p>Phone: (555) 123-4567 | Email: info@libertyarms.com</p>
+            <p>Hours: Mon-Fri 9AM-7PM, Sat 9AM-5PM, Sun Closed</p>
+        </div>
+    </footer>
+</body>
+</html>

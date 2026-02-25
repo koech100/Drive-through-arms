@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Liberty Arms</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: #2c3e50; color: white; padding: 1rem 0; }
+        nav ul { list-style: none; display: flex; justify-content: center; }
+        nav li { margin: 0 20px; }
+        nav a { color: white; text-decoration: none; }
+        .contact-header { background: #34495e; color: white; text-align: center; padding: 40px 0; }
+        .contact-content { padding: 60px 0; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-info { background: #f8f9fa; padding: 30px; border-radius: 8px; }
+        .contact-form { background: white; padding: 30px; border: 1px solid #ddd; border-radius: 8px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group select, .form-group textarea { 
+            width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; 
+        }
+        .form-group textarea { height: 120px; resize: vertical; }
+        .btn { background: #3498db; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .btn:hover { background: #2980b9; }
+        .info-section { margin-bottom: 30px; }
+        .info-section h3 { color: #2c3e50; margin-bottom: 15px; }
+        .hours-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .hours-table th, .hours-table td { padding: 8px; text-align: left; border-bottom: 1px solid #ddd; }
+        .hours-table th { background: #34495e; color: white; }
+        .map-placeholder { background: #e9ecef; height: 200px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-top: 20px; }
+        .legal-notice { background: #e74c3c; color: white; padding: 20px; text-align: center; margin-top: 40px; }
+        footer { background: #2c3e50; color: white; text-align: center; padding: 20px 0; }
+        .success-message { background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 20px; display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="firearms_shop.html" style="color: white; text-decoration: none;">Liberty Arms</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="firearms_shop.html">Home</a></li>
+                    <li><a href="catalog.html">Catalog</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="contact-header">
+        <div class="container">
+            <h2>Contact Liberty Arms</h2>
+            <p>Get in touch with our firearms experts</p>
+        </div>
+    </section>
+
+    <section class="contact-content">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <div class="contact-info">
+                    <div class="info-section">
+                        <h3>Store Information</h3>
+                        <p><strong>Liberty Arms</strong><br>
+                        123 Main Street<br>
+                        Anytown, USA 12345</p>
+                        
+                        <p><strong>Phone:</strong> (555) 123-4567<br>
+                        <strong>Email:</strong> info@libertyarms.com<br>
+                        <strong>FFL #:</strong> 1-XX-XXX-XX-XX-XXXXX</p>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Store Hours</h3>
+                        <table class="hours-table">
+                            <tr><th>Day</th><th>Hours</th></tr>
+                            <tr><td>Monday</td><td>9:00 AM - 7:00 PM</td></tr>
+                            <tr><td>Tuesday</td><td>9:00 AM - 7:00 PM</td></tr>
+                            <tr><td>Wednesday</td><td>9:00 AM - 7:00 PM</td></tr>
+                            <tr><td>Thursday</td><td>9:00 AM - 7:00 PM</td></tr>
+                            <tr><td>Friday</td><td>9:00 AM - 7:00 PM</td></tr>
+                            <tr><td>Saturday</td><td>9:00 AM - 5:00 PM</td></tr>
+                            <tr><td>Sunday</td><td>Closed</td></tr>
+                        </table>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Services</h3>
+                        <ul>
+                            <li>FFL Transfers ($25)</li>
+                            <li>Gunsmithing Services</li>
+                            <li>Firearms Training</li>
+                            <li>CCW Permit Classes</li>
+                            <li>Background Checks</li>
+                        </ul>
+                    </div>
+
+                    <div class="map-placeholder">
+                        <p>Store Location Map<br><small>123 Main Street, Anytown, USA</small></p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <div class="success-message" id="successMessage">
+                        Thank you for your message! We'll get back to you within 24 hours.
+                    </div>
+                    
+                    <form id="contactForm" onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a topic...</option>
+                                <option value="ffl-transfer">FFL Transfer</option>
+                                <option value="gunsmithing">Gunsmithing Service</option>
+                                <option value="training">Training Classes</option>
+                                <option value="purchase">Product Purchase</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" placeholder="Please provide details about your inquiry..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" required> 
+                                I confirm that I am 18 years of age or older and understand that all firearm transactions require background checks and compliance with federal, state, and local laws.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="legal-notice">
+        <div class="container">
+            <h3>LEGAL NOTICE</h3>
+            <p>All firearm sales and transfers require federal background checks. Must be 18+ for rifles/shotguns, 21+ for handguns. Valid ID required. We comply with all federal, state, and local laws.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Liberty Arms | 123 Main Street, Anytown, USA 12345</p>
+            <p>Phone: (555) 123-4567 | Email: info@libertyarms.com</p>
+            <p>Licensed Federal Firearms Dealer</p>
+        </div>
+    </footer>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate form submission
+            console.log('Form submitted:', data);
+            
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Reset form
+            event.target.reset();
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+            
+            // In a real application, you would send this data to a server
+            // fetch('/submit-contact', { method: 'POST', body: formData })
+        }
+    </script>
+</body>
+</html>
